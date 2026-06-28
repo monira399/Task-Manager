@@ -34,7 +34,7 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
           Expanded(child: ListView.separated(
             itemCount: 10,
               itemBuilder: (context, index) {
-                return TaskCardList();
+                return TaskCardList(status: 'New',);
               },
               separatorBuilder: (context, index){
                 return SizedBox(height: 8,);

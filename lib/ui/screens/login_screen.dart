@@ -1,8 +1,10 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:my_task_manager/data/models/user_model.dart';
 import 'package:my_task_manager/data/services/api_caller.dart';
 import 'package:my_task_manager/data/utils/urls.dart';
+import 'package:my_task_manager/ui/controllers/auth_controller.dart';
 import 'package:my_task_manager/ui/screens/main_nav_bar_holder.dart';
 import 'package:my_task_manager/ui/screens/sign_up_screen.dart';
 import 'package:my_task_manager/ui/widgets/screen_background.dart';
@@ -21,8 +23,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  TextEditingController _emailController = TextEditingController();
-  TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   bool _loginProgress = false;
@@ -150,16 +152,31 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if(response.isSuccess && response.responseData['status'] == 'success') {
 
-      // String token = response.responseData['data']['token'];
+      print('1. Login success');
 
-      print('login success');
-      showSnackBarMassage(context, 'Login success');
-
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        MainNavBarHolder.name,
-        (predicate) => false,
+      UserModel model = UserModel.fromJson(
+        response.responseData['data']['user']
       );
+      print('2. Model created');
+
+      String accessToken =
+          response.responseData['data']['token'];
+          
+          print('3. Token: $accessToken');
+          
+      try {
+        await AuthController.saveUserData(model, accessToken);
+
+        print('saveUserData completed');
+
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          MainNavBarHolder.name,
+          (route) => false,
+        );
+      } catch (e) {
+        print('Error: $e');
+      }
     }else {
       showSnackBarMassage(context, response.errorMassage ?? 'Something went wrong');
     }

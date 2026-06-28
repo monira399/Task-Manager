@@ -19,7 +19,7 @@ class _ProgressTaskScreenState extends State<ProgressTaskScreen> {
           Expanded(child: ListView.separated(
             itemCount: 5,
             itemBuilder: (context, index) {
-              return TaskCardList();
+              return TaskCardList(status: 'Progress',);
             },
             separatorBuilder: (context, index){
               return SizedBox(height: 8,);

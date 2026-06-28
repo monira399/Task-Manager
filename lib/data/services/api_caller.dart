@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:http/http.dart';
 import 'package:logger/logger.dart';
+import '../../ui/controllers/auth_controller.dart';
+
 
 class ApiCaller{
   static final Logger _logger = Logger();
@@ -10,7 +12,12 @@ class ApiCaller{
       Uri uri = Uri.parse(url);
 
       _logRequest(url);
-      Response response = await get(uri);
+      Response response = await get(uri, 
+      // headers: {
+      //   'content-type':'application/json',
+
+      // },
+   );
       _logResponse(url, response);
       
       _logger.i(url);
@@ -51,10 +58,15 @@ class ApiCaller{
     try {
       Uri uri = Uri.parse(url);
 
+  print('Access Token: ${AuthController.accessToken}');
+
       _logRequest(url, body: body);
+
+
       Response response = await post(uri,
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'token': AuthController.accessToken ?? '',
           },
         body: jsonEncode(body),
       );

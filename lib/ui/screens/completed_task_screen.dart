@@ -20,7 +20,7 @@ class _CompletedTaskScreenState extends State<CompletedTaskScreen> {
           Expanded(child: ListView.separated(
             itemCount: 2,
             itemBuilder: (context, index) {
-              return TaskCardList();
+              return TaskCardList(status: 'Completed',);
             },
             separatorBuilder: (context, index){
               return SizedBox(height: 8,);

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 class TaskCardList extends StatelessWidget {
   const TaskCardList({
-    super.key,
+    super.key, required this.status,
   });
+
+  final String status;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +26,7 @@ class TaskCardList extends StatelessWidget {
           ),),
           Row(
             children: [
-              Chip(label: Text('New'),
+              Chip(label: Text(status),
                 backgroundColor: Colors.blue,
                 labelStyle: TextStyle(
                     color: Colors.white

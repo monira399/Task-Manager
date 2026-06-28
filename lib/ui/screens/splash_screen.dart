@@ -2,7 +2,9 @@ import 'dart:async';
 
  import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:my_task_manager/ui/controllers/auth_controller.dart';
 import 'package:my_task_manager/ui/screens/login_screen.dart';
+import 'package:my_task_manager/ui/screens/main_nav_bar_holder.dart';
 import 'package:my_task_manager/ui/widgets/screen_background.dart';
 
 import '../utils/asset_path.dart';
@@ -26,11 +28,17 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _moveToNextScreen() {
-    _navigationTimer = Timer(const Duration(seconds: 3), () {
+    _navigationTimer = Timer(const Duration(seconds: 3), () async {
       if (!mounted) {
         return;
       }
-      Navigator.pushReplacementNamed(context, LoginScreen.name);
+      final bool isLoggedIn = await AuthController.isUserAlreadyLoggedIn();
+      if(isLoggedIn) {
+        await AuthController.getUserData();
+        Navigator.pushReplacementNamed(context, MainNavBarHolder.name);
+      }else {
+        Navigator.pushReplacementNamed(context, LoginScreen.name);
+      }
     });
   }
 

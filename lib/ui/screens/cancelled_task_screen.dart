@@ -20,7 +20,7 @@ class _CancelledTaskScreenState extends State<CancelledTaskScreen> {
           Expanded(child: ListView.separated(
             itemCount: 1,
             itemBuilder: (context, index) {
-              return TaskCardList();
+              return TaskCardList(status: 'Cancelled',);
             },
             separatorBuilder: (context, index){
               return SizedBox(height: 8,);

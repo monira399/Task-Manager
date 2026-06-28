@@ -5,6 +5,7 @@ import 'package:my_task_manager/data/services/api_caller.dart';
 import 'package:my_task_manager/ui/widgets/screen_background.dart';
 
 import '../../data/utils/urls.dart';
+import '../widgets/centered_progress_indicator.dart';
 import '../widgets/snack_bar_massage.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -118,9 +119,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(height: 16),
                   Visibility(
                     visible: _signInProgress == false,
-                    replacement: Center(
-                      child: CircularProgressIndicator(),
-                    ),
+                    replacement: CenterProgressIndicator(),
                     child: FilledButton(
                       onPressed: _onTapSubmitButton,
                       child: Icon(Icons.arrow_circle_right_outlined),
